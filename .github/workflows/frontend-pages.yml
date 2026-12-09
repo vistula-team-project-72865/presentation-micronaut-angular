@@ -1,0 +1,63 @@
+name: Frontend – test, build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['examples/frontend/**', '.github/workflows/frontend-pages.yml']
+  pull_request:
+    branches: [main]
+    paths: ['examples/frontend/**', '.github/workflows/frontend-pages.yml']
+  workflow_dispatch:
+
+# Required by actions/deploy-pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deployment at a time
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and build Angular app
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: examples/frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Unit tests
+        run: npx ng test --watch=false
+      - name: Production build
+        # The site lives at https://<user>.github.io/presentation-micronaut-angular/
+        run: npx ng build --base-href /presentation-micronaut-angular/
+      - name: SPA fallback (404.html)
+        # GitHub Pages returns 404.html for unknown paths like /books/3,
+        # so a copy of index.html lets the Angular router handle every URL.
+        run: cp dist/library-frontend/browser/index.html dist/library-frontend/browser/404.html
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: examples/frontend/dist/library-frontend/browser
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

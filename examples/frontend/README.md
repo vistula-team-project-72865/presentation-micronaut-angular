@@ -32,3 +32,16 @@ The backend URL is set in `src/environments/environment.development.ts` (dev) an
 ```bash
 npm test -- --watch=false    # ng test (Vitest)
 ```
+
+## Deployment (GitHub Pages)
+
+Workflow [`.github/workflows/frontend-pages.yml`](../../.github/workflows/frontend-pages.yml):
+on every Pull Request it runs the tests and the production build; on a push to `main` it also deploys.
+
+```bash
+ng build --base-href /presentation-micronaut-angular/
+cp dist/library-frontend/browser/index.html dist/library-frontend/browser/404.html   # SPA fallback
+```
+
+One-time setup in the repository: **Settings → Pages → Source: GitHub Actions**.
+After the backend is deployed on Render, put its URL into `src/environments/environment.ts`.
