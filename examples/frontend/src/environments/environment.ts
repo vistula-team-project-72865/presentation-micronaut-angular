@@ -1,7 +1,6 @@
 // Production build (ng build) – used by GitHub Pages.
-// TODO: when the backend is deployed on Render, replace this with its URL,
-//       e.g. 'https://library-api.onrender.com'.
-// Until then the Pages site talks to a backend running on the visitor's own computer.
+// Points at the backend hosted on Render (free instance: the first request
+// after a period of inactivity can take ~50 s while the service wakes up).
 export const environment = {
-  apiUrl: 'http://localhost:8080',
+  apiUrl: 'https://library-api-72865.onrender.com',
 };

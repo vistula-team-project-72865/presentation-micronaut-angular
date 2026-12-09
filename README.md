@@ -33,7 +33,7 @@ Each student keeps a complete copy of this repository on their own course GitHub
 - YouTube recording: **TODO – unlisted YouTube link**
 - PowerPoint with full speaker notes: [presentation.pptx](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/blob/main/presentation.pptx) · PDF copy: [presentation.pdf](presentation.pdf)
 - Hosted frontend (GitHub Pages): https://vistula-team-project-72865.github.io/presentation-micronaut-angular/
-- Hosted backend API (Render): **TODO – Render URL**, e.g. `https://library-api-72865.onrender.com/api/info`
+- Hosted backend API (Render, Frankfurt; database on Supabase, schema `library`): https://library-api-72865.onrender.com/api/info — free instance, the first request after inactivity can take ~50 s
 
 ## Contents and timestamps
 
@@ -59,6 +59,7 @@ Planned from the speaker notes (~130 words/min). **TODO – adjust to the final 
 | Database schema and SQL examples | [`examples/database`](examples/database) | Flyway V1–V3, `queries.sql` run in the demo workflow |
 | Frontend (Angular) | [`examples/frontend`](examples/frontend) | 12 unit tests – `frontend-pages.yml` |
 | Full-stack demo + screenshots | [`doc/screenshots`](doc/screenshots) | `demo-screenshots.yml` (Playwright) |
+| Hosted deployment | Render + Supabase + GitHub Pages | `/health` UP, `/api/books` returns the 9 demo books |
 | Presentation | `presentation.pptx`, `presentation.pdf` | 74 slides, full speaker notes |
 
 ## Application
@@ -153,9 +154,9 @@ Practical SQL examples: [`examples/database/queries.sql`](examples/database/quer
 
 ## Deployment (backend)
 
-Render web service (Docker, root directory `examples/backend`, health check `/health`) with the database in a separate
-`library` schema of a Supabase project – environment variables:
-`DATASOURCES_DEFAULT_URL=jdbc:postgresql://aws-0-eu-central-1.pooler.supabase.com:5432/postgres?sslmode=require&currentSchema=library`,
+Live at **https://library-api-72865.onrender.com** (Render free web service, Frankfurt: Docker, root directory `examples/backend`, health check `/health`).
+The database is a separate `library` schema in a Supabase project (session pooler, eu-west-1) – environment variables:
+`DATASOURCES_DEFAULT_URL=jdbc:postgresql://aws-1-eu-west-1.pooler.supabase.com:5432/postgres?sslmode=require&currentSchema=library`,
 `DATASOURCES_DEFAULT_USERNAME=postgres.<project-ref>`, `DATASOURCES_DEFAULT_PASSWORD`, `DB_SCHEMA=library`.
 Flyway creates the schema, tables and demo data on the first start.
 
@@ -176,7 +177,7 @@ Full request/response text: [`doc/screenshots/api-transcript.md`](doc/screenshot
 
 [`frontend-pages.yml`](.github/workflows/frontend-pages.yml) tests and builds the Angular app with `--base-href /presentation-micronaut-angular/`,
 copies `index.html` to `404.html` (deep links), and deploys to GitHub Pages on every push to `main`
-(enable once: *Settings → Pages → Source: GitHub Actions*). Set the Render URL in `environment.ts` first.
+(enable once: *Settings → Pages → Source: GitHub Actions*). The production `environment.ts` points at the Render backend.
 
 ![Deployment](doc/deployment.png)
 
