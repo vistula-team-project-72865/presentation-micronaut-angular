@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { debounceTime, startWith, switchMap, tap } from 'rxjs';
 import { LibraryApi } from '../core/library-api';
 import { errorMessage } from '../core/api-errors';
@@ -12,7 +13,7 @@ import { AuthorView, BookFilter, BookView, GENRES, genreLabel } from '../core/mo
  */
 @Component({
   selector: 'app-book-list',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './book-list.html',
   styleUrl: './book-list.css',
 })

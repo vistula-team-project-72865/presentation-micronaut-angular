@@ -1,5 +1,6 @@
 <div class="page-header">
   <h1>Books</h1>
+  <a class="button" routerLink="/books/new">+ New book</a>
 </div>
 
 <form class="card filters" [formGroup]="filters">
@@ -70,6 +71,7 @@
             <span class="badge" [class.none]="book.availableCopies === 0">{{ book.availableCopies }}</span>
           </td>
           <td class="row-actions">
+            <a class="button secondary" [routerLink]="['/books', book.id, 'edit']">Edit</a>
             <button type="button" class="danger" (click)="deleteBook(book)">Delete</button>
           </td>
         </tr>
