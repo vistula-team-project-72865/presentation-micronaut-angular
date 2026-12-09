@@ -8,28 +8,58 @@ Combined topics **A13 – Micronaut: Building a Java REST Application** (student
 
 | Student ID | GitHub | Responsible for |
 |---|---|---|
-| **72865** (Maist) | [vistula-team-project-72865](https://github.com/vistula-team-project-72865) | Micronaut backend, PostgreSQL schema and Flyway migrations, SQL, loan transaction, backend tests, CI, Docker/Render/Supabase deployment; Micronaut, SQL, testing and deployment parts of the presentation |
-| **73586** (Bhavika) | [vistula-team-project-73586](https://github.com/vistula-team-project-73586) | Angular frontend (`examples/frontend`), frontend tests, GitHub Pages deployment; Angular parts of the presentation – added through Pull Requests from her fork |
+| **72865** (Maist) | [vistula-team-project-72865](https://github.com/vistula-team-project-72865) | Micronaut backend (`examples/backend`), PostgreSQL schema and Flyway migrations, SQL examples (`examples/database`), loan transaction, 19 backend integration tests, CI (`ci.yml`), Dockerfile and Render/Supabase deployment, full-stack demo workflow, slides; narrates the Micronaut, SQL, testing and deployment parts |
+| **73586** (Bhavika) | [vistula-team-project-73586](https://github.com/vistula-team-project-73586) | Angular frontend (`examples/frontend`): API layer, 7 pages, reactive forms, 12 unit tests, GitHub Pages workflow (`frontend-pages.yml`); narrates the Angular parts and the frontend demo |
 
-AI tools were used during development, as allowed by the course rules. The Git history and the Pull Requests show who contributed which part.
+- Backend: commits by vistula-team-project-72865 on `main` ([commit history](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/commits/main)).
+- Frontend: 9 Pull Requests by vistula-team-project-73586, reviewed and merged by 72865:
+  - [#1 Angular project setup + API layer](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/pull/1)
+  - [#2 Books page with filters and delete](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/pull/2)
+  - [#3 Book form (create / edit) with validation](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/pull/3)
+  - [#4 Book details + borrow](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/pull/4)
+  - [#5 Authors and author's books](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/pull/5)
+  - [#6 Active loans with Return](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/pull/6)
+  - [#7 Statistics page](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/pull/7)
+  - [#8 Unit tests (ng test)](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/pull/8)
+  - [#9 GitHub Pages workflow](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/pull/9)
+
+AI tools were used during development, as allowed by the course rules. Each student is responsible for, and can explain, their own part.
+Each student keeps a complete copy of this repository on their own course GitHub account.
 
 ## Links
 
 - Repository (72865): https://github.com/vistula-team-project-72865/presentation-micronaut-angular
 - Repository (73586): https://github.com/vistula-team-project-73586/presentation-micronaut-angular
-- YouTube recording: **TODO**
-- PowerPoint with speaker notes: **TODO** (`presentation.pptx`)
-- Hosted frontend (GitHub Pages): **TODO**
-- Hosted backend API (Render): **TODO**
+- YouTube recording: **TODO – unlisted YouTube link**
+- PowerPoint with full speaker notes: [presentation.pptx](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/blob/main/presentation.pptx) · PDF copy: [presentation.pdf](presentation.pdf)
+- Hosted frontend (GitHub Pages): https://vistula-team-project-72865.github.io/presentation-micronaut-angular/
+- Hosted backend API (Render): **TODO – Render URL**, e.g. `https://library-api-72865.onrender.com/api/info`
+
+## Contents and timestamps
+
+Planned from the speaker notes (~130 words/min). **TODO – adjust to the final recording.**
+
+| Time | Part | Slides | Speaker |
+|---|---|---|---|
+| 0:00:00 | Introduction – objectives, application, architecture, stack, contributions | 1–7 | both |
+| 0:15:00 | Micronaut fundamentals – compile-time DI, project, beans, configuration, controllers, JSON, validation, errors | 8–19 | 72865 |
+| 0:39:00 | SQL and data – schema, Flyway, Micronaut Data, derived queries, @Query, aggregates, transaction | 20–29 | 72865 |
+| 1:01:00 | Angular fundamentals – components, signals, services/DI, HttpClient/RxJS, routing, forms, errors | 30–39 | 73586 |
+| 1:22:00 | Integration and demo – API contract, running locally, UI demo, API scenarios | 40–53 | both |
+| 1:47:00 | Testing and CI – strategy, Test Resources, rollback test, Angular tests, GitHub Actions | 54–60 | both |
+| 1:59:00 | Deployment – Docker, Render, Supabase, GitHub Pages | 61–64 | both |
+| 2:07:00 | Comparison and limitations – Micronaut vs Spring Boot, trade-offs, limitations, troubleshooting | 65–69 | both |
+| 2:16:00 | Summary – takeaways, reproduction, references | 70–74 | both |
 
 ## Status
 
-| Part | Folder | Status |
+| Part | Folder | Verification |
 |---|---|---|
-| Backend REST API (Micronaut) | [`examples/backend`](examples/backend) | done – 19 integration tests on PostgreSQL |
-| Database schema and SQL examples | [`examples/database`](examples/database) | done |
-| Frontend (Angular) | `examples/frontend` | in progress – Pull Requests from student 73586 |
-| Presentation, screenshots | `presentation.pptx`, `doc/` | after the frontend is merged |
+| Backend REST API (Micronaut) | [`examples/backend`](examples/backend) | 19 integration tests on PostgreSQL – `ci.yml` |
+| Database schema and SQL examples | [`examples/database`](examples/database) | Flyway V1–V3, `queries.sql` run in the demo workflow |
+| Frontend (Angular) | [`examples/frontend`](examples/frontend) | 12 unit tests – `frontend-pages.yml` |
+| Full-stack demo + screenshots | [`doc/screenshots`](doc/screenshots) | `demo-screenshots.yml` (Playwright) |
+| Presentation | `presentation.pptx`, `presentation.pdf` | 74 slides, full speaker notes |
 
 ## Application
 
@@ -49,7 +79,7 @@ Requirements: JDK 21, Docker (PostgreSQL for tests and local development is star
 
 ```bash
 cd examples/backend
-./mvnw verify                                   # build + 19 tests
+./mvnw verify                                   # build + 19 tests (needs Docker)
 ./mvnw mn:run -Dmicronaut.environments=dev      # http://localhost:8080
 curl http://localhost:8080/api/info
 ```
@@ -57,6 +87,19 @@ curl http://localhost:8080/api/info
 > **Docker 29+**: if tests fail with `client version 1.32 is too old`, run `echo "api.version=1.44" > ~/.docker-java.properties`.
 
 Without Docker, set `DATASOURCES_DEFAULT_URL`, `DATASOURCES_DEFAULT_USERNAME`, `DATASOURCES_DEFAULT_PASSWORD` to any PostgreSQL (see [`.env.example`](examples/backend/.env.example)). Never commit real credentials.
+
+## Running the frontend
+
+Requirements: Node.js 22.
+
+```bash
+cd examples/frontend
+npm ci
+npx ng test --watch=false      # 12 unit tests (Vitest)
+npx ng serve                   # http://localhost:4200 – uses the backend on http://localhost:8080
+```
+
+The production API URL is in `examples/frontend/src/environments/environment.ts`.
 
 ## REST API (contract for the frontend)
 
@@ -116,8 +159,34 @@ Render web service (Docker, root directory `examples/backend`, health check `/he
 `DATASOURCES_DEFAULT_USERNAME=postgres.<project-ref>`, `DATASOURCES_DEFAULT_PASSWORD`, `DB_SCHEMA=library`.
 Flyway creates the schema, tables and demo data on the first start.
 
+## Screenshots (actual execution)
+
+Taken by [`demo-screenshots.yml`](.github/workflows/demo-screenshots.yml): PostgreSQL 17, the backend jar and the Angular app run in GitHub Actions and Playwright uses the application.
+Full request/response text: [`doc/screenshots/api-transcript.md`](doc/screenshots/api-transcript.md).
+
+| | |
+|---|---|
+| User interface | [home](doc/screenshots/ui-00-home.png) · [books](doc/screenshots/ui-01-book-list.png) · [filters](doc/screenshots/ui-02-filters.png) · [form validation](doc/screenshots/ui-03-form-validation.png) · [409 duplicate ISBN](doc/screenshots/ui-04-server-409-duplicate-isbn.png) · [create](doc/screenshots/ui-05-create-book.png) · [borrow](doc/screenshots/ui-06-borrow-success.png) · [409 no copies](doc/screenshots/ui-07-borrow-409-no-copies.png) · [409 author has books](doc/screenshots/ui-08-authors-delete-409.png) · [author's books](doc/screenshots/ui-09-author-books.png) · [loans](doc/screenshots/ui-10-loans.png) · [statistics](doc/screenshots/ui-11-stats.png) |
+| REST API | [info/health](doc/screenshots/api-01-info-health.png) · [filters](doc/screenshots/api-02-books-filter.png) · [201](doc/screenshots/api-03-create-201.png) · [PUT/DELETE/404](doc/screenshots/api-04-update-delete.png) · [400](doc/screenshots/api-05-validation-400.png) · [409](doc/screenshots/api-06-conflict-409.png) · [loans](doc/screenshots/api-07-loans-transaction.png) · [aggregates](doc/screenshots/api-08-stats-authors.png) · [author's books](doc/screenshots/api-09-author-books.png) |
+| Running and tests | [backend startup](doc/screenshots/run-01-backend-startup.png) · [backend tests](doc/screenshots/run-02-backend-tests.png) · [frontend tests](doc/screenshots/run-03-frontend-tests.png) · [SQL 1](doc/screenshots/sql-01-joins-groupby.png) · [SQL 2](doc/screenshots/sql-02-transaction-flyway-explain.png) |
+
+![Book list](doc/screenshots/ui-01-book-list.png)
+
+## Deployment (frontend)
+
+[`frontend-pages.yml`](.github/workflows/frontend-pages.yml) tests and builds the Angular app with `--base-href /presentation-micronaut-angular/`,
+copies `index.html` to `404.html` (deep links), and deploys to GitHub Pages on every push to `main`
+(enable once: *Settings → Pages → Source: GitHub Actions*). Set the Render URL in `environment.ts` first.
+
+![Deployment](doc/deployment.png)
+
+## Limitations
+
+No authentication (demo data only) · no pagination · ISBN format check without checksum · free hosting with cold starts and connection limits ·
+end-to-end browser run on demand, not on every push · **no performance measurements – we make no speed claims** · Micronaut 4.10 (5.x exists; 4.10 chosen for maturity).
+
 ## References
 
 Micronaut https://docs.micronaut.io · Micronaut Data https://micronaut-projects.github.io/micronaut-data/latest/guide/ ·
 PostgreSQL 17 https://www.postgresql.org/docs/17/ · Flyway https://documentation.red-gate.com/flyway ·
-Testcontainers https://java.testcontainers.org · Render https://render.com/docs · Supabase https://supabase.com/docs
+Testcontainers https://java.testcontainers.org · Angular https://angular.dev · RxJS https://rxjs.dev · Vitest https://vitest.dev · Playwright https://playwright.dev · Render https://render.com/docs · Supabase https://supabase.com/docs · GitHub Pages https://docs.github.com/pages
