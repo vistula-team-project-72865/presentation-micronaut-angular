@@ -30,7 +30,7 @@ Each student keeps a complete copy of this repository on their own course GitHub
 
 - Repository (72865): https://github.com/vistula-team-project-72865/presentation-micronaut-angular
 - Repository (73586): https://github.com/vistula-team-project-73586/presentation-micronaut-angular
-- YouTube recording: **TODO – unlisted YouTube link**
+- YouTube recording (unlisted, 2:06:18): https://youtu.be/79BsKEmZ-Lo
 - PowerPoint with full speaker notes: [presentation.pptx](https://github.com/vistula-team-project-72865/presentation-micronaut-angular/blob/main/presentation.pptx) · PDF copy: [presentation.pdf](presentation.pdf)
 - Hosted frontend (GitHub Pages): https://vistula-team-project-72865.github.io/presentation-micronaut-angular/
 - Hosted backend API (Render, Frankfurt; database on Supabase, schema `library`): https://library-api-72865.onrender.com/api/info — free instance, the first request after inactivity can take ~50 s
