@@ -9,7 +9,7 @@
     <h1>{{ book.title }}</h1>
     <table class="details">
       <tbody>
-        <tr><th>Author</th><td>{{ book.authorName }}</td></tr>
+        <tr><th>Author</th><td><a [routerLink]="['/authors', book.authorId, 'books']">{{ book.authorName }}</a></td></tr>
         <tr><th>ISBN</th><td>{{ book.isbn }}</td></tr>
         <tr><th>Genre</th><td>{{ genreLabel(book.genre) }}</td></tr>
         <tr><th>Publication year</th><td>{{ book.publicationYear ?? '–' }}</td></tr>

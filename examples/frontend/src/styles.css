@@ -137,3 +137,9 @@ table.details th {
   width: 180px;
   background: none;
 }
+
+/* buttons in the last table column */
+td.row-actions {
+  text-align: right;
+  white-space: nowrap;
+}
