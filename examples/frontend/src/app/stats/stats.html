@@ -1,0 +1,38 @@
+<h1>Statistics per genre</h1>
+
+@if (error()) {
+  <p class="alert error">{{ error() }}</p>
+}
+
+<div class="totals">
+  <div class="card"><div class="number">{{ totalBooks() }}</div><div class="muted">titles</div></div>
+  <div class="card"><div class="number">{{ totalCopies() }}</div><div class="muted">available copies</div></div>
+  <div class="card"><div class="number">{{ stats().length }}</div><div class="muted">genres</div></div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Genre</th>
+      <th>Titles</th>
+      <th class="bar-col"></th>
+      <th>Available copies</th>
+      <th>Titles with no copies</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (s of stats(); track s.genre) {
+      <tr>
+        <td>{{ genreLabel(s.genre) }}</td>
+        <td>{{ s.bookCount }}</td>
+        <td class="bar-col"><div class="bar" [style.width.%]="barWidth(s)"></div></td>
+        <td>{{ s.availableCopies }}</td>
+        <td>{{ s.unavailableTitles }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5" class="muted">No data.</td>
+      </tr>
+    }
+  </tbody>
+</table>
