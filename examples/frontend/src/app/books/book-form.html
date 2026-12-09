@@ -1,0 +1,98 @@
+<h1>{{ isEdit ? 'Edit book' : 'New book' }}</h1>
+
+@if (error()) {
+  <p class="alert error">{{ error() }}</p>
+}
+
+<!-- novalidate: Angular shows the messages, not the browser's popups -->
+<form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="field">
+    <label for="title">Title *</label>
+    <input id="title" formControlName="title" [class.invalid]="invalid('title')" />
+    @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+      <div class="field-error">Title is required.</div>
+    }
+    @if (form.controls.title.hasError('maxlength')) {
+      <div class="field-error">Title can have at most 200 characters.</div>
+    }
+    @if (serverErrors()['title']; as msg) {
+      <div class="field-error">{{ msg }}</div>
+    }
+  </div>
+
+  <div class="field">
+    <label for="isbn">ISBN *</label>
+    <input id="isbn" formControlName="isbn" placeholder="978-83-240-0001-2" [class.invalid]="invalid('isbn')" />
+    @if (form.controls.isbn.touched && form.controls.isbn.hasError('required')) {
+      <div class="field-error">ISBN is required.</div>
+    }
+    @if (form.controls.isbn.touched && form.controls.isbn.hasError('pattern')) {
+      <div class="field-error">ISBN must contain 10–17 digits or dashes.</div>
+    }
+    @if (serverErrors()['isbn']; as msg) {
+      <div class="field-error">{{ msg }}</div>
+    }
+  </div>
+
+  <div class="field">
+    <label for="author">Author *</label>
+    <select id="author" formControlName="authorId" [class.invalid]="invalid('authorId')">
+      <option [ngValue]="null" disabled>– choose an author –</option>
+      @for (a of authors(); track a.id) {
+        <option [ngValue]="a.id">{{ a.name }}</option>
+      }
+    </select>
+    @if (form.controls.authorId.touched && form.controls.authorId.hasError('required')) {
+      <div class="field-error">Choose an author.</div>
+    }
+    @if (serverErrors()['authorId']; as msg) {
+      <div class="field-error">{{ msg }}</div>
+    }
+  </div>
+
+  <div class="field">
+    <label for="genre">Genre *</label>
+    <select id="genre" formControlName="genre" [class.invalid]="invalid('genre')">
+      <option value="" disabled>– choose a genre –</option>
+      @for (g of genres; track g) {
+        <option [value]="g">{{ genreLabel(g) }}</option>
+      }
+    </select>
+    @if (form.controls.genre.touched && form.controls.genre.hasError('required')) {
+      <div class="field-error">Choose a genre.</div>
+    }
+    @if (serverErrors()['genre']; as msg) {
+      <div class="field-error">{{ msg }}</div>
+    }
+  </div>
+
+  <div class="field">
+    <label for="year">Publication year</label>
+    <input id="year" type="number" formControlName="publicationYear" [class.invalid]="invalid('publicationYear')" />
+    @if (form.controls.publicationYear.hasError('min') || form.controls.publicationYear.hasError('max')) {
+      <div class="field-error">Year must be between 1000 and 2100.</div>
+    }
+    @if (serverErrors()['publicationYear']; as msg) {
+      <div class="field-error">{{ msg }}</div>
+    }
+  </div>
+
+  <div class="field">
+    <label for="copies">Available copies *</label>
+    <input id="copies" type="number" formControlName="availableCopies" [class.invalid]="invalid('availableCopies')" />
+    @if (form.controls.availableCopies.touched && form.controls.availableCopies.hasError('required')) {
+      <div class="field-error">Number of copies is required.</div>
+    }
+    @if (form.controls.availableCopies.hasError('min')) {
+      <div class="field-error">Copies must be 0 or more.</div>
+    }
+    @if (serverErrors()['availableCopies']; as msg) {
+      <div class="field-error">{{ msg }}</div>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save' }}</button>
+    <a class="button secondary" routerLink="/books">Cancel</a>
+  </div>
+</form>
