@@ -1,0 +1,13 @@
+<h1>Library catalogue</h1>
+<p>Angular frontend for the Micronaut REST API: books, authors, loans and statistics.</p>
+
+<div class="card">
+  <h2>Backend connection</h2>
+  @if (info(); as info) {
+    <p class="alert success">Connected to <strong>{{ info['applicationName'] }}</strong> version {{ info['version'] }}</p>
+  } @else if (error()) {
+    <p class="alert error">{{ error() }}</p>
+  } @else {
+    <p class="muted">Checking…</p>
+  }
+</div>
