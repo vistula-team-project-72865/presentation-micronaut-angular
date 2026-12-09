@@ -1,0 +1,84 @@
+<div class="page-header">
+  <h1>Books</h1>
+</div>
+
+<form class="card filters" [formGroup]="filters">
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" formControlName="title" placeholder="part of the title" />
+  </div>
+  <div class="field">
+    <label for="genre">Genre</label>
+    <select id="genre" formControlName="genre">
+      <option value="">All genres</option>
+      @for (g of genres; track g) {
+        <option [value]="g">{{ genreLabel(g) }}</option>
+      }
+    </select>
+  </div>
+  <div class="field">
+    <label for="author">Author</label>
+    <select id="author" formControlName="authorId">
+      <option value="">All authors</option>
+      @for (a of authors(); track a.id) {
+        <option [value]="a.id">{{ a.name }}</option>
+      }
+    </select>
+  </div>
+  <div class="field">
+    <label for="available">Availability</label>
+    <select id="available" formControlName="available">
+      <option value="">All</option>
+      <option value="true">Available</option>
+      <option value="false">Not available</option>
+    </select>
+  </div>
+  <div class="field">
+    <button type="button" class="secondary" (click)="clearFilters()">Clear</button>
+  </div>
+</form>
+
+@if (message()) {
+  <p class="alert success">{{ message() }}</p>
+}
+@if (error()) {
+  <p class="alert error">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p class="muted">Loading…</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Genre</th>
+        <th>Year</th>
+        <th>Copies</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (book of books(); track book.id) {
+        <tr>
+          <td>{{ book.title }}</td>
+          <td>{{ book.authorName }}</td>
+          <td>{{ genreLabel(book.genre) }}</td>
+          <td>{{ book.publicationYear ?? '–' }}</td>
+          <td>
+            <span class="badge" [class.none]="book.availableCopies === 0">{{ book.availableCopies }}</span>
+          </td>
+          <td class="row-actions">
+            <button type="button" class="danger" (click)="deleteBook(book)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="muted">No books match the filters.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p class="muted">{{ books().length }} book(s)</p>
+}
