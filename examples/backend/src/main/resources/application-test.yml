@@ -1,0 +1,4 @@
+# Used automatically by @MicronautTest (environment "test").
+logger:
+  levels:
+    io.micronaut.data.query: INFO

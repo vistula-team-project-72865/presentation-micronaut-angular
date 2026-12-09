@@ -1,0 +1,37 @@
+# Shared configuration (all environments)
+micronaut:
+  application:
+    name: library-api
+  server:
+    # Hosting platforms (Render, Railway, ...) pass the port in the PORT environment variable
+    port: ${PORT:8080}
+    cors:
+      enabled: true
+      configurations:
+        web:
+          # Angular dev server (localhost:4200) and the GitHub Pages frontend
+          allowed-origins-regex: '^https?://(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|[a-z0-9-]+\.github\.io)$'
+
+# No URL/username/password here:
+#  - tests and local dev: Micronaut Test Resources starts PostgreSQL in Docker
+#  - production: environment variables DATASOURCES_DEFAULT_URL, ..._USERNAME, ..._PASSWORD
+datasources:
+  default:
+    db-type: postgres
+    dialect: POSTGRES
+    driver-class-name: org.postgresql.Driver
+
+flyway:
+  datasources:
+    default:
+      enabled: true
+
+endpoints:
+  health:
+    enabled: true
+    sensitive: false
+
+app:
+  name: Library Catalogue API
+  version: 1.0.0
+  student-ids: "72865, 73586"
