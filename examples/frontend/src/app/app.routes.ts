@@ -6,6 +6,7 @@ import { BookDetails } from './books/book-details';
 import { AuthorList } from './authors/author-list';
 import { AuthorBooks } from './authors/author-books';
 import { LoanList } from './loans/loan-list';
+import { Stats } from './stats/stats';
 
 // Each URL shows one page component inside <router-outlet>.
 export const routes: Routes = [
@@ -17,5 +18,6 @@ export const routes: Routes = [
   { path: 'authors', component: AuthorList, title: 'Authors' },
   { path: 'authors/:id/books', component: AuthorBooks, title: 'Author books' },
   { path: 'loans', component: LoanList, title: 'Active loans' },
+  { path: 'stats', component: Stats, title: 'Statistics' },
   { path: '**', redirectTo: '' },
 ];

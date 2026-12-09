@@ -1,0 +1,18 @@
+.totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f3a5f;
+}
+.bar-col {
+  width: 35%;
+}
+.bar {
+  height: 14px;
+  background: #1f5fa8;
+  border-radius: 3px;
+}
