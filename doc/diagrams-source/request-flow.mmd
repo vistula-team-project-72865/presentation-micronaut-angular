@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant A as Angular BookDetail
+    participant H as HttpClient + interceptor
+    participant C as LoanController
+    participant S as LoanService (@Transactional)
+    participant DB as PostgreSQL
+    A->>H: borrow(7, "Anna")
+    H->>C: POST /api/books/7/loans {"borrowerName":"Anna"}
+    C->>C: @Valid BorrowRequest (400 if blank)
+    C->>S: borrow(7, "Anna")
+    S->>DB: BEGIN
+    S->>DB: UPDATE books SET available_copies = available_copies - 1 WHERE id=7 AND available_copies > 0
+    alt 0 rows updated
+        S-->>C: ConflictException
+        S->>DB: ROLLBACK
+        C-->>A: 409 {"message":"No copies of book 7 are available"}
+    else 1 row updated
+        S->>DB: INSERT INTO loans ... RETURNING id
+        S->>DB: COMMIT
+        C-->>A: 201 Created + Location /api/loans/12
+    end

@@ -1,0 +1,26 @@
+erDiagram
+    direction LR
+    AUTHORS ||--o{ BOOKS : "writes (author_id, ON DELETE RESTRICT)"
+    BOOKS ||--o{ LOANS : "is borrowed in (book_id)"
+    AUTHORS {
+        bigint id PK "identity"
+        varchar name "NOT NULL, CHECK not blank"
+        varchar country
+        int birth_year "CHECK 1000-2100"
+    }
+    BOOKS {
+        bigint id PK "identity"
+        varchar title "NOT NULL"
+        varchar isbn UK "UNIQUE"
+        int publication_year
+        varchar genre "NOT NULL, indexed"
+        int available_copies "CHECK >= 0"
+        bigint author_id FK "indexed"
+    }
+    LOANS {
+        bigint id PK "identity"
+        bigint book_id FK "indexed"
+        varchar borrower_name "CHECK not blank"
+        timestamptz borrowed_at "DEFAULT now()"
+        timestamptz returned_at "NULL = active, partial index"
+    }

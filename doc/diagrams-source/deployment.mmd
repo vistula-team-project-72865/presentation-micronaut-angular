@@ -1,0 +1,7 @@
+flowchart TB
+    DEV["git push → main"] --> CI["GitHub Actions CI<br/>mvnw verify · npm test"]
+    DEV --> PAGESWF["pages.yml<br/>ng build --base-href"]
+    DEV --> RENDER["Render web service<br/>Dockerfile → JRE 21<br/>MICRONAUT_ENVIRONMENTS=prod"]
+    PAGESWF --> PAGES["GitHub Pages<br/>static Angular app (HTTPS)"]
+    PAGES -- "JSON / HTTPS<br/>CORS: *.github.io" --> RENDER
+    RENDER -- "JDBC + SSL<br/>secrets as env vars" --> SUPA[("Supabase PostgreSQL<br/>session pooler")]

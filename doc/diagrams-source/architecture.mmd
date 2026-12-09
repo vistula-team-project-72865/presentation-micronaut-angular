@@ -1,0 +1,9 @@
+flowchart LR
+    U["👤 Browser"] --> FE["Angular 22 SPA<br/>components · services · router<br/>(GitHub Pages)"]
+    FE -- "HTTPS · JSON<br/>GET/POST/PUT/DELETE /api/**" --> C
+    subgraph BE["Micronaut 4 backend (Java 21, Netty) – Render / Docker"]
+        C["@Controller<br/>Book · Author · Loan · Stats"] --> S["@Singleton services<br/>business rules · @Transactional"]
+        S --> R["@JdbcRepository<br/>SQL generated at compile time"]
+        EH["ExceptionHandlers<br/>400 · 404 · 409 JSON"] -.-> C
+    end
+    R -- "JDBC (HikariCP)" --> DB[("PostgreSQL<br/>Supabase<br/>Flyway V1–V3")]

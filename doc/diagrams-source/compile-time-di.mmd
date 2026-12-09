@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph CT["① COMPILE time – javac + Micronaut annotation processors"]
+        direction TB
+        SRC["Your code<br/>BookController · BookService<br/>BookRepository · BookRequest"] --> AP["Processors<br/>inject · http · serde<br/>validation · data"]
+        AP --> GEN["Generated classes<br/>$BookController$Definition<br/>repository impl + SQL<br/>JSON introspections"]
+    end
+    subgraph RT["② RUN time – java -jar"]
+        direction TB
+        CTX["ApplicationContext loads<br/>pre-computed definitions"] --> BEANS["Beans created by plain<br/>constructor calls<br/>(no scanning, no reflection)"]
+    end
+    subgraph SP["Spring Boot default – for comparison"]
+        direction TB
+        SC["Start: scan classpath,<br/>read annotations by reflection"] --> SB["Create beans and<br/>proxies at run time"]
+    end
+    GEN --> CTX
