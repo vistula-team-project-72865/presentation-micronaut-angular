@@ -37,19 +37,19 @@ Each student keeps a complete copy of this repository on their own course GitHub
 
 ## Contents and timestamps
 
-Planned from the speaker notes (~130 words/min). **TODO – adjust to the final recording.**
+Timestamps of the recording (total 2:06:17). The narration is the full speaker notes read by AI text-to-speech voices (Kokoro TTS; one voice for each student, as allowed by the lecturer); every slide shows which student's part is being read.
 
 | Time | Part | Slides | Speaker |
 |---|---|---|---|
 | 0:00:00 | Introduction – objectives, application, architecture, stack, contributions | 1–7 | both |
-| 0:15:00 | Micronaut fundamentals – compile-time DI, project, beans, configuration, controllers, JSON, validation, errors | 8–19 | 72865 |
-| 0:39:00 | SQL and data – schema, Flyway, Micronaut Data, derived queries, @Query, aggregates, transaction | 20–29 | 72865 |
-| 1:01:00 | Angular fundamentals – components, signals, services/DI, HttpClient/RxJS, routing, forms, errors | 30–39 | 73586 |
-| 1:22:00 | Integration and demo – API contract, running locally, UI demo, API scenarios | 40–53 | both |
-| 1:47:00 | Testing and CI – strategy, Test Resources, rollback test, Angular tests, GitHub Actions | 54–60 | both |
-| 1:59:00 | Deployment – Docker, Render, Supabase, GitHub Pages | 61–64 | both |
-| 2:07:00 | Comparison and limitations – Micronaut vs Spring Boot, trade-offs, limitations, troubleshooting | 65–69 | both |
-| 2:16:00 | Summary – takeaways, reproduction, references | 70–74 | both |
+| 0:13:53 | Micronaut fundamentals – compile-time DI, project, beans, configuration, controllers, JSON, validation, errors | 8–19 | 72865 |
+| 0:36:24 | SQL and data – schema, Flyway, Micronaut Data, derived queries, @Query, aggregates, transaction | 20–29 | 72865 |
+| 0:54:29 | Angular fundamentals – components, signals, services/DI, HttpClient/RxJS, routing, forms, errors | 30–39 | 73586 |
+| 1:13:16 | Integration and demo – API contract, running locally, UI demo, API scenarios | 40–53 | both |
+| 1:34:49 | Testing and CI – strategy, Test Resources, rollback test, Angular tests, GitHub Actions | 54–60 | both |
+| 1:46:13 | Deployment – Docker, Render, Supabase, GitHub Pages | 61–64 | both |
+| 1:52:37 | Comparison and limitations – Micronaut vs Spring Boot, trade-offs, limitations, troubleshooting | 65–69 | both |
+| 2:00:29 | Summary – takeaways, reproduction, references | 70–74 | both |
 
 ## Status
 
