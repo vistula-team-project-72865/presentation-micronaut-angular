@@ -1,0 +1,51 @@
+<p><a routerLink="/books">← All books</a></p>
+
+@if (error()) {
+  <p class="alert error">{{ error() }}</p>
+}
+
+@if (book(); as book) {
+  <div class="card">
+    <h1>{{ book.title }}</h1>
+    <table class="details">
+      <tbody>
+        <tr><th>Author</th><td>{{ book.authorName }}</td></tr>
+        <tr><th>ISBN</th><td>{{ book.isbn }}</td></tr>
+        <tr><th>Genre</th><td>{{ genreLabel(book.genre) }}</td></tr>
+        <tr><th>Publication year</th><td>{{ book.publicationYear ?? '–' }}</td></tr>
+        <tr>
+          <th>Available copies</th>
+          <td><span class="badge" [class.none]="book.availableCopies === 0">{{ book.availableCopies }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="actions">
+      <a class="button secondary" [routerLink]="['/books', book.id, 'edit']">Edit</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Borrow a copy</h2>
+    @if (borrowSuccess()) {
+      <p class="alert success">{{ borrowSuccess() }}</p>
+    }
+    @if (borrowError()) {
+      <p class="alert error">{{ borrowError() }}</p>
+    }
+    <!-- The button stays enabled when 0 copies are left, so the 409 from the backend can be shown. -->
+    <form [formGroup]="borrowForm" (ngSubmit)="borrow()" novalidate>
+      <div class="field">
+        <label for="borrower">Borrower name *</label>
+        <input id="borrower" formControlName="borrowerName" placeholder="e.g. Anna Kowalska"
+               [class.invalid]="borrowForm.controls.borrowerName.touched && borrowForm.controls.borrowerName.invalid" />
+        @if (borrowForm.controls.borrowerName.touched && borrowForm.controls.borrowerName.hasError('required')) {
+          <div class="field-error">Borrower name is required.</div>
+        }
+      </div>
+      <button type="submit" [disabled]="borrowing()">{{ borrowing() ? 'Borrowing…' : 'Borrow' }}</button>
+      @if (book.availableCopies === 0) {
+        <span class="muted"> No copies left right now.</span>
+      }
+    </form>
+  </div>
+}

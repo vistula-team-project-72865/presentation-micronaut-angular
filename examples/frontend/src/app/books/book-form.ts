@@ -80,7 +80,8 @@ export class BookForm implements OnInit {
       : this.api.createBook(book);
 
     request.subscribe({
-      next: () => this.router.navigate(['/books']),
+      // after saving, open the details page of the saved book
+      next: (saved) => this.router.navigate(['/books', saved.id]),
       error: (err) => {
         this.saving.set(false);
         this.serverErrors.set(fieldErrors(err)); // 400

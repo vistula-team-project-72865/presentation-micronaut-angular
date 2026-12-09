@@ -131,3 +131,9 @@ button.danger {
   background: #fdecea;
   color: #8a1c1c;
 }
+
+/* label/value table on details pages */
+table.details th {
+  width: 180px;
+  background: none;
+}
