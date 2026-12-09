@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  backend:
+    name: Backend – build and test (Micronaut + PostgreSQL)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      # Test Resources starts PostgreSQL in Docker (Docker is available on GitHub runners).
+      # Docker 29+ rejects the old API version used by Testcontainers 1.20 -> pin a newer one.
+      - name: Configure Docker API version for Testcontainers
+        run: echo "api.version=1.44" > ~/.docker-java.properties
+      - name: Build and run tests
+        env:
+          DOCKER_API_VERSION: '1.44'
+        run: ./mvnw -B verify
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-reports
+          path: examples/backend/target/surefire-reports/
