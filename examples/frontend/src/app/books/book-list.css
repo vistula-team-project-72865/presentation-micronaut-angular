@@ -25,3 +25,6 @@ td.row-actions {
     grid-template-columns: 1fr;
   }
 }
+td.row-actions .button {
+  margin-right: 0.4rem;
+}
