@@ -1,0 +1,78 @@
+<h1>Authors</h1>
+
+@if (message()) {
+  <p class="alert success">{{ message() }}</p>
+}
+@if (error()) {
+  <p class="alert error">{{ error() }}</p>
+}
+
+<form class="card" [formGroup]="form" (ngSubmit)="add()" novalidate>
+  <h2>Add author</h2>
+  <div class="field">
+    <label for="name">Name *</label>
+    <input id="name" formControlName="name"
+           [class.invalid]="(form.controls.name.touched && form.controls.name.invalid) || serverErrors()['name']" />
+    @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+      <div class="field-error">Name is required.</div>
+    }
+    @if (form.controls.name.hasError('maxlength')) {
+      <div class="field-error">Name can have at most 120 characters.</div>
+    }
+    @if (serverErrors()['name']; as msg) {
+      <div class="field-error">{{ msg }}</div>
+    }
+  </div>
+  <div class="field">
+    <label for="country">Country</label>
+    <input id="country" formControlName="country" />
+    @if (serverErrors()['country']; as msg) {
+      <div class="field-error">{{ msg }}</div>
+    }
+  </div>
+  <div class="field">
+    <label for="birthYear">Birth year</label>
+    <input id="birthYear" type="number" formControlName="birthYear"
+           [class.invalid]="form.controls.birthYear.invalid || serverErrors()['birthYear']" />
+    @if (form.controls.birthYear.invalid) {
+      <div class="field-error">Year must be between 1000 and 2100.</div>
+    }
+    @if (serverErrors()['birthYear']; as msg) {
+      <div class="field-error">{{ msg }}</div>
+    }
+  </div>
+  <button type="submit">Add author</button>
+</form>
+
+@if (loading()) {
+  <p class="muted">Loading…</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Country</th>
+        <th>Born</th>
+        <th>Books</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (author of authors(); track author.id) {
+        <tr>
+          <td><a [routerLink]="['/authors', author.id, 'books']">{{ author.name }}</a></td>
+          <td>{{ author.country ?? '–' }}</td>
+          <td>{{ author.birthYear ?? '–' }}</td>
+          <td>{{ author.bookCount }}</td>
+          <td class="row-actions">
+            <button type="button" class="danger" (click)="remove(author)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="muted">No authors yet.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

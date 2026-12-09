@@ -16,10 +16,6 @@
 .filters .field {
   margin-bottom: 0;
 }
-td.row-actions {
-  text-align: right;
-  white-space: nowrap;
-}
 @media (max-width: 700px) {
   .filters {
     grid-template-columns: 1fr;
