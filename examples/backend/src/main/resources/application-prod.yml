@@ -1,0 +1,20 @@
+# Activated on the server with MICRONAUT_ENVIRONMENTS=prod
+# DB_SCHEMA lets the library tables live in their own schema (e.g. "library") inside a Supabase
+# project that is also used by another application. The JDBC URL must then contain currentSchema=library.
+flyway:
+  datasources:
+    default:
+      default-schema: ${DB_SCHEMA:public}
+      schemas:
+        - ${DB_SCHEMA:public}
+datasources:
+  default:
+    # Supabase free tier allows few connections – keep the pool small
+    maximum-pool-size: 4
+    minimum-idle: 1
+micronaut:
+  server:
+    cors:
+      configurations:
+        web:
+          allowed-origins-regex: '^https://[a-z0-9-]+\.github\.io$'
